@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRIPRANAV | Full Stack Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Sripranav S, a Full Stack Developer and Cyber Security Intern at Zoho Corporation from Chennai, India. Specializing in Web Development, ML, and Secure Coding.">
+  
+  <!-- CDNs -->
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            black: '#000000',
+            dark: '#0a0a0a',
+            dark2: '#111111',
+            dark3: '#1a1a1a',
+            border: '#222222',
+            white: '#ffffff',
+            white2: '#e5e5e5',
+            muted: '#888888',
+            muted2: '#555555',
+            accent: '#10b981',
+            accent2: '#34d399',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            display: ['Space Grotesk', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- CSS Custom properties & Animations -->
+  <style>
+    :root {
+      --black: #000000;
+      --dark: #0a0a0a;
+      --dark2: #111111;
+      --dark3: #1a1a1a;
+      --border: #222222;
+      --border2: #444444;
+      --white: #ffffff;
+      --white2: #e5e5e5;
+      --muted: #888888;
+      --muted2: #555555;
+      --accent: #10b981;
+      --accent2: #34d399;
+    }
+
+    * {
+      cursor: none !important; /* Force hide native cursor */
+    }
+
+    body {
+      background-color: var(--black);
+      color: var(--white2);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--black);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--dark3);
+      border-radius: 2px;
+      transition: background 0.3s ease;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* Noise Overlay */
+    .noise-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      content: "";
+      opacity: 0.025;
+      z-index: 9998;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Grid backgrounds */
+    .dot-grid {
+      background-image: radial-gradient(rgba(34, 34, 34, 0.4) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .line-grid {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(34, 34, 34, 0.15) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(34, 34, 34, 0.15) 1px, transparent 1px);
+    }
+
+    /* Custom cursor styles */
+    #cursor {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      background-color: var(--white);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: difference;
+      transition: width 0.2s, height 0.2s, background-color 0.2s;
+      transform: translate(-50%, -50%);
+    }
+
+    #cursor-follower {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--white);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: difference;
+      transition: width 0.2s, height 0.2s, border-color 0.2s;
+      transform: translate(-50%, -50%);
+    }
+
+    #cursor.hovered {
+      width: 20px;
+      height: 20px;
+      background-color: var(--accent);
+    }
+
+    #cursor-follower.hovered {
+      width: 50px;
+      height: 50px;
+      border-color: var(--accent);
+    }
+
+    /* Loader screen animation logic */
+    #loader {
+      transition: opacity 0.5s ease, visibility 0.5s;
+    }
+    #loader.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Glitch effect styles */
+    .glitch-text::before, .glitch-text::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--black);
+      clip-path: inset(0 0 100% 0);
+      opacity: 0;
+    }
+
+    .glitch-text::before {
+      text-shadow: 2px 0 #f00;
+      animation: glitch1 3s infinite linear alternate-reverse;
+    }
+
+    .glitch-text::after {
+      text-shadow: -2px 0 #0ff;
+      animation: glitch2 3s infinite linear alternate-reverse;
+    }
+
+    /* Lanyard ID Card Swaying & Parallax */
+    #lanyard-container {
+      transform-origin: top center;
+      transform: translateY(-150vh); /* Start hidden above */
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    #lanyard-container.dropped {
+      opacity: 1;
+      animation: lanyardDrop 1.6s cubic-bezier(0.175, 0.885, 0.32, 1.1) forwards;
+    }
+
+    #lanyard-wrapper {
+      transform-origin: top center;
+      animation: lanyardSway 6s ease-in-out infinite;
+    }
+
+    #lanyard-card {
+      transform-origin: top center;
+      transform: rotate(var(--mouse-tilt, 0deg));
+      transition: transform 0.2s ease-out;
+    }
+
+    /* Scroll Reveals */
+    .reveal {
+      opacity: 0;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.up {
+      transform: translateY(40px);
+    }
+    .reveal.left {
+      transform: translateX(-40px);
+    }
+    .reveal.right {
+      transform: translateX(40px);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translate(0, 0) !important;
+    }
+
+    /* Delays for Reveal */
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Typewriter Cursor blink */
+    #typewriter::after {
+      content: '|';
+      animation: blink 0.8s infinite;
+      margin-left: 2px;
+      color: var(--accent);
+    }
+
+    /* Experience left border */
+    .exp-item {
+      border-top: 1px solid var(--border);
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .exp-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0px;
+      background-color: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .exp-item:hover::before {
+      width: 2px;
+    }
+
+    /* Skill cell glow */
+    .skill-item {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .skill-item.hovered::before {
+      opacity: 0.04;
+    }
+    .skill-item.hovered {
+      background-color: var(--dark3);
+      transform: translateY(-4px);
+    }
+    .skill-item.hovered .skill-icon {
+      color: var(--accent) !important;
+      transform: translateY(-4px);
+    }
+    .skill-item.hovered .skill-name {
+      color: var(--white);
+    }
+    .skill-icon {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Contact box hover */
+    .contact-link-box {
+      border: 1px solid var(--border);
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+    .contact-link-box:hover {
+      border-color: var(--border2);
+      color: var(--white);
+    }
+
+    /* Form control focus border */
+    .form-input {
+      border: 1px solid var(--border);
+      outline: none !important;
+      transition: border-color 0.2s ease;
+    }
+    .form-input:focus {
+      border-color: var(--white);
+    }
+
+    /* Mobile view modes override */
+    @media (max-width: 900px) {
+      .desktop-only-ticker {
+        display: none !important;
+      }
+    }
+
+    /* KEYFRAMES */
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes heroSlideUp {
+      from { transform: translateY(110%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes loadBar {
+      from { left: -100%; }
+      to { left: 100%; }
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; pointer-events: none; visibility: hidden; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes lanyardDrop {
+      0% { transform: translateY(-150vh) rotate(-8deg); }
+      50% { transform: translateY(25px) rotate(4deg); }
+      70% { transform: translateY(-10px) rotate(-2deg); }
+      85% { transform: translateY(4px) rotate(1deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    @keyframes lanyardSway {
+      0%, 100% { transform: rotate(-3.5deg); }
+      50% { transform: rotate(3.5deg); }
+    }
+
+    @keyframes glitch1 {
+      0%, 90%, 100% { clip-path: inset(0 0 100% 0); opacity: 0; transform: none; }
+      92% { clip-path: inset(0 0 70% 0); opacity: 1; transform: translateX(-3px); }
+      94% { clip-path: inset(10% 0 60% 0); opacity: 1; transform: translateX(3px); }
+      96% { clip-path: inset(20% 0 50% 0); opacity: 1; transform: none; }
+    }
+
+    @keyframes glitch2 {
+      0%, 90%, 100% { clip-path: inset(100% 0 0 0); opacity: 0; transform: none; }
+      93% { clip-path: inset(70% 0 0 0); opacity: 1; transform: translateX(3px); }
+      95% { clip-path: inset(60% 0 10% 0); opacity: 1; transform: translateX(-3px); }
+      97% { clip-path: inset(50% 0 20% 0); opacity: 1; transform: none; }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.6); }
+    }
+
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes tickerMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes ping-slow {
+      75%, 100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    /* Vertical writing mode for lanyard rope */
+    .writing-mode-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="overflow-hidden">
+
+  <!-- A. LOADER SCREEN -->
+  <div id="loader" class="fixed inset-0 bg-black z-[9999] flex flex-col items-center justify-center">
+    <div class="text-center relative">
+      <span class="text-xs uppercase tracking-[0.3em] font-mono text-muted animate-pulse block mb-4">
+        Welcome to my
+      </span>
+      <h1 class="font-display font-extrabold text-5xl md:text-7xl tracking-tighter text-white select-none flex space-x-1 justify-center">
+        <span class="inline-block transform translate-y-[110%] transition-transform duration-500 ease-out" style="transition-delay: 0.1s;">P</span>
+        <span class="inline-block transform translate-y-[110%] transition-transform duration-500 ease-out" style="transition-delay: 0.2s;">O</span>
+        <span class="inline-block transform translate-y-[110%] transition-transform duration-500 ease-out" style="transition-delay: 0.3s;">R</span>
+        <span class="inline-block transform translate-y-[110%] transition-transform duration-500 ease-out" style="transition-delay: 0.4s;">T</span>
+        <span class="inline-block transform translate-y-[110%] transition-transform duration-500 ease-out" style="transition-delay: 0.5s;">F</span>
+        <span class="inline-block transform translate-y-[110%] transition-transform duration-500 ease-out" style="transition-delay: 0.6s;">O</span>
+        <span class="inline-block transform translate-y-[110%] transition-transform duration-500 ease-out" style="transition-delay: 0.7s;">L</span>
+        <span class="inline-block transform translate-y-[110%] transition-transform duration-500 ease-out" style="transition-delay: 0.8s;">I</span>
+        <span class="inline-block transform translate-y-[110%] transition-transform duration-500 ease-out" style="transition-delay: 0.9s;">O</span>
+      </h1>
+      <div class="w-48 h-[1px] bg-border overflow-hidden relative mx-auto mt-6">
+        <div class="absolute h-full w-24 bg-accent" style="animation: loadBar 1.5s infinite linear;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B. CUSTOM CURSOR -->
+  <div id="cursor" class="hidden md:block"></div>
+  <div id="cursor-follower" class="hidden md:block"></div>
+
+  <!-- Noise and Grid Overlays -->
+  <div class="noise-overlay"></div>
+
+  <!-- FIXED NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-[1000] border-b border-transparent bg-black/40 backdrop-blur-[20px] transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="font-display font-extrabold text-2xl tracking-tighter text-white select-none">
+        SRIPRANAV
+      </a>
+      
+      <!-- Center Nav Links (Desktop) -->
+      <div class="hidden lg:flex items-center space-x-10 font-mono text-sm">
+        <a href="#hero" class="nav-link text-muted hover:text-white transition-colors duration-300 py-1 relative">
+          Home
+          <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all duration-300"></span>
+        </a>
+        <a href="#about" class="nav-link text-muted hover:text-white transition-colors duration-300 py-1 relative">
+          About
+          <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all duration-300"></span>
+        </a>
+        <a href="#resume" class="nav-link text-muted hover:text-white transition-colors duration-300 py-1 relative">
+          Resume
+          <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all duration-300"></span>
+        </a>
+        <a href="#portfolio" class="nav-link text-muted hover:text-white transition-colors duration-300 py-1 relative">
+          Portfolio
+          <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all duration-300"></span>
+        </a>
+        <a href="#contact" class="nav-link text-muted hover:text-white transition-colors duration-300 py-1 relative">
+          Contact
+          <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all duration-300"></span>
+        </a>
+      </div>
+
+      <!-- Right Icons (Desktop) -->
+      <div class="hidden lg:flex items-center space-x-6 text-muted text-lg">
+        <a href="https://github.com/SRIPRANAVS" target="_blank" rel="noopener" class="hover:text-white transition-colors"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com/in/sri-pranav-s" target="_blank" rel="noopener" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="menu-btn" class="lg:hidden flex flex-col justify-between w-6 h-4 z-50">
+        <span class="w-full h-[2px] bg-white transition-transform duration-300 origin-center"></span>
+        <span class="w-full h-[2px] bg-white transition-transform duration-300 origin-center"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Menu Overlay -->
+    <div id="nav-menu" class="fixed inset-0 bg-black/95 z-[990] flex flex-col justify-center items-center opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden">
+      <div class="flex flex-col space-y-8 text-center font-display text-4xl font-extrabold uppercase tracking-tighter">
+        <a href="#hero" class="mobile-nav-link text-muted hover:text-white transition-colors">Home</a>
+        <a href="#about" class="mobile-nav-link text-muted hover:text-white transition-colors">About</a>
+        <a href="#resume" class="mobile-nav-link text-muted hover:text-white transition-colors">Resume</a>
+        <a href="#portfolio" class="mobile-nav-link text-muted hover:text-white transition-colors">Portfolio</a>
+        <a href="#contact" class="mobile-nav-link text-muted hover:text-white transition-colors">Contact</a>
+      </div>
+      <div class="flex space-x-8 mt-12 text-2xl text-muted">
+        <a href="https://github.com/SRIPRANAVS" target="_blank" rel="noopener" class="hover:text-white transition-colors"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com/in/sri-pranav-s" target="_blank" rel="noopener" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="min-height-screen min-h-screen relative flex items-center pt-24 pb-16 dot-grid border-b border-border overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+      
+      <!-- LEFT COLUMN -->
+      <div class="lg:col-span-7 flex flex-col justify-center">
+        <!-- Eyebrow -->
+        <span class="text-xs font-mono uppercase tracking-[0.25em] text-muted mb-4 block">
+          Full Stack Developer
+        </span>
+        
+        <!-- H1 Heading -->
+        <h1 class="font-display font-extrabold text-[clamp(3.5rem,8vw,7.5rem)] leading-[0.85] tracking-tighter uppercase mb-6 select-none">
+          <span class="block">Full Stack</span>
+          <span class="block text-accent">Developer</span>
+        </h1>
+
+        <!-- Typewriter Subtitle -->
+        <div class="font-mono text-sm md:text-lg text-accent font-semibold tracking-wider h-8 flex items-center mb-8">
+          <span id="typewriter"></span>
+        </div>
+
+        <!-- Description Paragraph -->
+        <p class="text-muted text-base max-w-[420px] leading-relaxed mb-10">
+          Building high-performance web applications and implementing secure, resilient systems. IT Engineering student at Chennai Institute of Technology.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap gap-4 mb-12">
+          <a href="#portfolio" class="px-8 py-4 bg-white text-black font-semibold text-sm border border-white hover:bg-accent hover:border-accent hover:text-white transition-colors duration-300 font-mono">
+            View Portfolio <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+          </a>
+          <a href="#contact" class="px-8 py-4 bg-transparent text-white font-semibold text-sm border border-border hover:border-white transition-colors duration-300 font-mono">
+            Get In Touch
+          </a>
+        </div>
+
+        <!-- Meta row -->
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-mono text-muted border-t border-border pt-6">
+          <div class="flex items-center">
+            <span class="relative flex h-2 w-2 mr-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" style="animation: ping-slow 2s cubic-bezier(0,0,0.2,1) infinite;"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+            </span>
+            Available for Internships
+          </div>
+          <div>•</div>
+          <div>Chennai, India</div>
+          <div>•</div>
+          <div>CIT (2024 - 2028)</div>
+          <div>•</div>
+          <div class="flex items-center">
+            <i class="fa-solid fa-eye mr-2 text-accent"></i> <span id="live-views">--</span> views
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN (LANYARD CARD) -->
+      <div class="lg:col-span-5 flex justify-center items-start pt-8 lg:pt-0">
+        <div id="lanyard-container" class="flex flex-col items-center">
+          <div id="lanyard-wrapper" class="flex flex-col items-center">
+            
+            <!-- Lanyard Rope -->
+            <div class="w-[3px] h-[100px] bg-border relative flex justify-center">
+              <span class="lanyard-rope-text font-mono tracking-[0.2em] text-[8px] uppercase select-none">
+                SRIPRANAV S
+              </span>
+            </div>
+
+            <!-- Lanyard Clip -->
+            <div class="w-7 h-4 bg-zinc-800 border border-zinc-700 rounded-sm relative -mt-0.5 z-10 flex items-center justify-center">
+              <div class="w-2.5 h-2.5 rounded-full bg-zinc-900 border border-zinc-600"></div>
+            </div>
+
+            <!-- Lanyard ID Card -->
+            <div id="lanyard-card" class="w-[280px] bg-dark2 border border-white/90 rounded-xl overflow-hidden relative shadow-[0_0_60px_rgba(0,0,0,0.8)] z-0 transition-transform duration-200 ease-out" style="--mouse-tilt: 0deg;">
+              
+              <!-- @Zoho Badge -->
+              <div class="absolute top-3 right-3 bg-accent/15 border border-accent/40 text-accent px-2 py-0.5 rounded-full text-[9px] font-mono font-bold tracking-wider uppercase">
+                @Zoho
+              </div>
+
+              <!-- Profile Photo -->
+              <!-- Replace src with your actual photo path -->
+              <div class="aspect-[3/4] overflow-hidden bg-dark3 border-b border-white/10 relative">
+                <img id="lanyard-photo" src="photo.jpeg" alt="SRIPRANAV S" class="w-full h-full object-cover grayscale-[20%] transition-transform duration-500 hover:scale-105">
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-6">
+                <h3 class="font-display font-extrabold text-2xl tracking-tight text-white mb-0.5">SRIPRANAV S</h3>
+                <p class="font-mono text-xs text-muted mb-4">B.Tech - Information Technology</p>
+                
+                <!-- Accent Bar -->
+                <div class="h-1 bg-accent w-12 mb-5 rounded-full"></div>
+                
+                <!-- Social Links inside card -->
+                <div class="flex items-center justify-between text-muted text-sm border-t border-border pt-4">
+                  <a href="https://github.com/SRIPRANAVS" target="_blank" rel="noopener" class="hover:text-white transition-colors"><i class="fa-brands fa-github"></i></a>
+                  <a href="https://linkedin.com/in/sri-pranav-s" target="_blank" rel="noopener" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                  <a href="mailto:pranav2007atwork@gmail.com" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope"></i></a>
+                  <a href="tel:+919003949181" class="hover:text-white transition-colors"><i class="fa-solid fa-phone"></i></a>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM: SCROLL INDICATOR -->
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center select-none font-mono text-[9px] uppercase tracking-[0.25em] text-muted opacity-0" id="scroll-indicator" style="transition: opacity 1s ease 1.2s;">
+      <span class="mb-2">Scroll</span>
+      <div class="w-[1px] h-10 bg-border overflow-hidden relative">
+        <div class="absolute w-full h-1/2 bg-accent top-0 left-0" style="animation: scrollLine 1.5s infinite ease-in-out;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="py-24 bg-dark border-b border-border relative">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- Section Tag & Title -->
+      <div class="mb-16 reveal">
+        <span class="text-xs font-mono uppercase tracking-[0.25em] text-accent block mb-2">About Me</span>
+        <h2 class="font-display font-extrabold text-[clamp(2.5rem,6vw,5rem)] leading-none tracking-tighter uppercase text-white">
+          Who I <span class="text-muted2">Am</span>
+        </h2>
+      </div>
+
+      <!-- Main Layout Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-20">
+        
+        <!-- LEFT (Bio & Stats) -->
+        <div class="lg:col-span-7 flex flex-col justify-between h-full reveal left">
+          <div class="space-y-6 text-muted text-base leading-relaxed max-w-2xl">
+            <p>
+              I am a passionate and driven IT Engineering student currently pursuing my B.Tech at Chennai Institute of Technology (2024 - 2028). I specialize in designing and engineering scalable full-stack applications with solid backend frameworks.
+            </p>
+            <p>
+              Currently, I am working as a Cyber Security Intern at Zoho Corporation. In this role, I dive deep into networking fundamentals, vulnerability assessment frameworks, software development lifecycle processes, and secure coding implementations.
+            </p>
+            <p>
+              Beyond cyber security, I have a strong foundation in machine learning and data sciences, having built models for classifications and NLP processing, alongside a solid grasp of containerized systems and cloud platforms like AWS.
+            </p>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="grid grid-cols-2 gap-4 mt-12 pt-10 border-t border-border select-none about-stats">
+            <div class="p-6 bg-dark2 border border-border flex flex-col justify-center">
+              <span class="font-display font-extrabold text-4xl text-white tracking-tight stat-num" data-target="2" data-suffix="+">0</span>
+              <span class="font-mono text-xs text-muted uppercase tracking-wider mt-1">Internships</span>
+            </div>
+            <div class="p-6 bg-dark2 border border-border flex flex-col justify-center">
+              <span class="font-display font-extrabold text-4xl text-white tracking-tight stat-num" data-target="7.5" data-suffix="">0</span>
+              <span class="font-mono text-xs text-muted uppercase tracking-wider mt-1">CGPA (CIT)</span>
+            </div>
+            <div class="p-6 bg-dark2 border border-border flex flex-col justify-center">
+              <span class="font-display font-extrabold text-4xl text-white tracking-tight stat-num" data-target="10" data-suffix="+">0</span>
+              <span class="font-mono text-xs text-muted uppercase tracking-wider mt-1">Key Skills</span>
+            </div>
+            <div class="p-6 bg-dark2 border border-border flex flex-col justify-center">
+              <span class="font-display font-extrabold text-4xl text-white tracking-tight stat-num" data-target="4" data-suffix="">0</span>
+              <span class="font-mono text-xs text-muted uppercase tracking-wider mt-1">Certificates</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT (Stacked Cards) -->
+        <div class="lg:col-span-5 flex flex-col border border-border bg-border gap-[1px] reveal right">
+          
+          <!-- Education Card -->
+          <div class="p-6 bg-dark2 flex items-start space-x-4">
+            <div class="text-accent text-xl mt-1"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+              <h4 class="font-display font-extrabold text-lg text-white">B.Tech - Information Technology</h4>
+              <p class="text-muted text-xs font-mono mt-1">Chennai Institute of Technology (2024 - 2028)</p>
+            </div>
+          </div>
+
+          <!-- Current Role Card -->
+          <div class="p-6 bg-dark2 flex items-start space-x-4">
+            <div class="text-accent text-xl mt-1 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <div>
+              <h4 class="font-display font-extrabold text-lg text-white">Cyber Security Intern</h4>
+              <p class="text-muted text-xs font-mono mt-1">Zoho Corporation (May 2026 - Present)</p>
+            </div>
+          </div>
+
+          <!-- Location Card -->
+          <div class="p-6 bg-dark2 flex items-start space-x-4">
+            <div class="text-accent text-xl mt-1"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <h4 class="font-display font-extrabold text-lg text-white">Chennai, Tamil Nadu, India</h4>
+              <p class="text-muted text-xs font-mono mt-1">Hometown & Zoho Development Center Location</p>
+            </div>
+          </div>
+
+          <!-- Certifications Card -->
+          <div class="p-6 bg-dark2 flex items-start space-x-4">
+            <div class="text-accent text-xl mt-1"><i class="fa-solid fa-certificate"></i></div>
+            <div>
+              <h4 class="font-display font-extrabold text-lg text-white">Professional Certifications</h4>
+              <p class="text-muted text-xs font-mono mt-1">AWS Cloud, Cisco Security, NPTEL IoT</p>
+            </div>
+          </div>
+
+          <!-- Contact Info Card -->
+          <div class="p-6 bg-dark2 flex items-start space-x-4">
+            <div class="text-accent text-xl mt-1"><i class="fa-solid fa-address-book"></i></div>
+            <div>
+              <h4 class="font-display font-extrabold text-lg text-white">Direct Contacts</h4>
+              <p class="text-muted text-xs font-mono mt-1">pranav2007atwork@gmail.com | +91 90039 49181</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- C. RESUME SECTION -->
+  <section id="resume" class="py-24 bg-black border-b border-border relative">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- Section Tag & Title -->
+      <div class="mb-16 reveal">
+        <span class="text-xs font-mono uppercase tracking-[0.25em] text-accent block mb-2">Curriculum Vitae</span>
+        <h2 class="font-display font-extrabold text-[clamp(2.5rem,6vw,5rem)] leading-none tracking-tighter uppercase text-white">
+          My <span class="text-muted2">Resume</span>
+        </h2>
+      </div>
+
+      <!-- Main Layout Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- LEFT: Experience Timeline -->
+        <div class="lg:col-span-8 reveal left">
+          <div class="mb-8 font-mono text-xs text-muted uppercase tracking-wider">Experience History</div>
+          <div class="flex flex-col">
+            <!-- Experience Item 1 -->
+            <div class="exp-item p-8 flex flex-col md:flex-row gap-6 md:gap-12">
+              <!-- Left Date Column -->
+              <div class="md:w-[200px] flex-shrink-0 font-mono text-sm text-accent font-semibold">
+                May 2026 – Present
+              </div>
+              <!-- Right Content -->
+              <div>
+                <h4 class="font-display font-extrabold text-xl text-white">Cyber Security Intern</h4>
+                <span class="font-mono text-xs text-muted block mt-1">Zoho Corporation • Peravurani, TN (Current)</span>
+                <ul class="list-disc pl-5 mt-4 space-y-2 text-muted text-sm leading-relaxed">
+                  <li>Hands-on experience in Software Development Life Cycle (SDLC) and Networking fundamentals.</li>
+                  <li>Performing cyber security protocols, vulnerability assessments, and mitigation controls.</li>
+                  <li>Working with enterprise-level security tools at Zoho development center.</li>
+                </ul>
+                <div class="flex flex-wrap gap-2 mt-6">
+                  <span class="px-2.5 py-1 bg-dark2 border border-border text-muted text-[10px] font-mono">Networking</span>
+                  <span class="px-2.5 py-1 bg-dark2 border border-border text-muted text-[10px] font-mono">SDLC</span>
+                  <span class="px-2.5 py-1 bg-dark2 border border-border text-muted text-[10px] font-mono">Cyber Security</span>
+                  <span class="px-2.5 py-1 bg-dark2 border border-border text-muted text-[10px] font-mono">Secure Coding</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Experience Item 2 -->
+            <div class="exp-item p-8 flex flex-col md:flex-row gap-6 md:gap-12">
+              <!-- Left Date Column -->
+              <div class="md:w-[200px] flex-shrink-0 font-mono text-sm text-muted font-semibold">
+                Nov 2025 (1 month)
+              </div>
+              <!-- Right Content -->
+              <div>
+                <h4 class="font-display font-extrabold text-xl text-white">Frontend Developer Intern</h4>
+                <span class="font-mono text-xs text-muted block mt-1">Supreme Technologies • Chennai, TN (Completed)</span>
+                <ul class="list-disc pl-5 mt-4 space-y-2 text-muted text-sm leading-relaxed">
+                  <li>Assisted in software systems and mobile application development pipelines.</li>
+                  <li>Engineered custom frontend components with HTML, CSS, and modern JavaScript UI structures.</li>
+                  <li>Improved digital presence and brand identity through modern UX design workflows.</li>
+                </ul>
+                <div class="flex flex-wrap gap-2 mt-6">
+                  <span class="px-2.5 py-1 bg-dark2 border border-border text-muted text-[10px] font-mono">HTML</span>
+                  <span class="px-2.5 py-1 bg-dark2 border border-border text-muted text-[10px] font-mono">CSS</span>
+                  <span class="px-2.5 py-1 bg-dark2 border border-border text-muted text-[10px] font-mono">JavaScript</span>
+                  <span class="px-2.5 py-1 bg-dark2 border border-border text-muted text-[10px] font-mono">UI/UX</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Resume Download Box -->
+        <div class="lg:col-span-4 reveal right">
+          <div class="mb-8 font-mono text-xs text-muted uppercase tracking-wider">Download PDF</div>
+          <div class="p-8 bg-dark2 border border-border flex flex-col items-stretch gap-6">
+            <div class="flex items-center space-x-4">
+              <div class="w-12 h-12 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-2xl shrink-0">
+                <i class="fa-solid fa-file-pdf"></i>
+              </div>
+              <div>
+                <h4 class="font-display font-extrabold text-lg text-white">Curriculum Vitae</h4>
+                <p class="text-muted text-[11px] font-mono mt-0.5">Download my latest resume for offline review.</p>
+              </div>
+            </div>
+            
+            <p class="text-muted text-xs leading-relaxed">
+              For comprehensive details on my projects, educational background, certifications, and technical capabilities, you can download a offline print-ready version of my PDF resume.
+            </p>
+
+            <a href="resume.pdf" download="Sripranav_S_Resume.pdf" class="px-6 py-4 bg-white text-black font-semibold font-mono text-xs border border-white hover:bg-accent hover:border-accent hover:text-white transition-all flex items-center justify-center gap-2">
+              Download Resume <i class="fa-solid fa-download"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills" class="py-24 bg-dark border-b border-border">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- Section Header -->
+      <div class="mb-16 reveal">
+        <span class="text-xs font-mono uppercase tracking-[0.25em] text-accent block mb-2">My Toolbox</span>
+        <h2 class="font-display font-extrabold text-[clamp(2.5rem,6vw,5rem)] leading-none tracking-tighter uppercase text-white">
+          What I Know
+        </h2>
+      </div>
+
+      <!-- Skills Grid (Styled with 1px gap on wrapper) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-[1px] bg-border border border-border reveal">
+        
+        <!-- Skill 1 -->
+        <div class="skill-item bg-dark2 p-8 flex flex-col items-center text-center justify-center h-40">
+          <div class="skill-icon text-muted text-3xl mb-3"><i class="fa-brands fa-html5"></i></div>
+          <span class="skill-name font-mono text-xs text-muted uppercase tracking-wider">HTML</span>
+        </div>
+
+        <!-- Skill 2 -->
+        <div class="skill-item bg-dark2 p-8 flex flex-col items-center text-center justify-center h-40">
+          <div class="skill-icon text-muted text-3xl mb-3"><i class="fa-brands fa-css3-alt"></i></div>
+          <span class="skill-name font-mono text-xs text-muted uppercase tracking-wider">CSS</span>
+        </div>
+
+        <!-- Skill 3 -->
+        <div class="skill-item bg-dark2 p-8 flex flex-col items-center text-center justify-center h-40">
+          <div class="skill-icon text-muted text-3xl mb-3"><i class="fa-brands fa-js"></i></div>
+          <span class="skill-name font-mono text-xs text-muted uppercase tracking-wider">JavaScript</span>
+        </div>
+
+        <!-- Skill 4 -->
+        <div class="skill-item bg-dark2 p-8 flex flex-col items-center text-center justify-center h-40">
+          <div class="skill-icon text-muted text-3xl mb-3"><i class="fa-brands fa-python"></i></div>
+          <span class="skill-name font-mono text-xs text-muted uppercase tracking-wider">Python</span>
+        </div>
+
+        <!-- Skill 5 -->
+        <div class="skill-item bg-dark2 p-8 flex flex-col items-center text-center justify-center h-40">
+          <div class="skill-icon text-muted text-3xl mb-3"><i class="fa-solid fa-code"></i></div>
+          <span class="skill-name font-mono text-xs text-muted uppercase tracking-wider">C</span>
+        </div>
+
+        <!-- Skill 6 -->
+        <div class="skill-item bg-dark2 p-8 flex flex-col items-center text-center justify-center h-40">
+          <div class="skill-icon text-muted text-3xl mb-3"><i class="fa-solid fa-cubes"></i></div>
+          <span class="skill-name font-mono text-xs text-muted uppercase tracking-wider">C++</span>
+        </div>
+
+        <!-- Skill 7 -->
+        <div class="skill-item bg-dark2 p-8 flex flex-col items-center text-center justify-center h-40">
+          <div class="skill-icon text-muted text-3xl mb-3"><i class="fa-solid fa-database"></i></div>
+          <span class="skill-name font-mono text-xs text-muted uppercase tracking-wider">MongoDB</span>
+        </div>
+
+        <!-- Skill 8 -->
+        <div class="skill-item bg-dark2 p-8 flex flex-col items-center text-center justify-center h-40">
+          <div class="skill-icon text-muted text-3xl mb-3"><i class="fa-solid fa-network-wired"></i></div>
+          <span class="skill-name font-mono text-xs text-muted uppercase tracking-wider">REST APIs</span>
+        </div>
+
+        <!-- Skill 9 -->
+        <div class="skill-item bg-dark2 p-8 flex flex-col items-center text-center justify-center h-40">
+          <div class="skill-icon text-muted text-3xl mb-3"><i class="fa-brands fa-aws"></i></div>
+          <span class="skill-name font-mono text-xs text-muted uppercase tracking-wider">AWS Services</span>
+        </div>
+
+        <!-- Skill 10 -->
+        <div class="skill-item bg-dark2 p-8 flex flex-col items-center text-center justify-center h-40">
+          <div class="skill-icon text-muted text-3xl mb-3"><i class="fa-brands fa-github"></i></div>
+          <span class="skill-name font-mono text-xs text-muted uppercase tracking-wider">Git & GitHub</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PORTFOLIO SECTION -->
+  <section id="portfolio" class="py-24 bg-black border-b border-border">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- Section Header -->
+      <div class="mb-16 reveal">
+        <span class="text-xs font-mono uppercase tracking-[0.25em] text-accent block mb-2">Showcase</span>
+        <h2 class="font-display font-extrabold text-[clamp(2.5rem,6vw,5rem)] leading-none tracking-tighter uppercase text-white">
+          Portfolio Showcase
+        </h2>
+      </div>
+
+      <!-- Tab filter bar (1px border, no gap) -->
+      <div class="flex border border-border max-w-md mb-12 select-none">
+        <button data-tab="projects" class="tab-btn flex-1 py-4 text-center font-mono text-xs uppercase tracking-wider transition-colors duration-300 bg-white text-black font-bold active">
+          Projects
+        </button>
+        <button data-tab="certificates" class="tab-btn flex-1 py-4 text-center font-mono text-xs uppercase tracking-wider transition-colors duration-300 text-muted hover:text-white">
+          Certificates
+        </button>
+        <button data-tab="tech-stack" class="tab-btn flex-1 py-4 text-center font-mono text-xs uppercase tracking-wider transition-colors duration-300 text-muted hover:text-white">
+          Tech Stack
+        </button>
+      </div>
+
+      <!-- TAB CONTENT DIVS -->
+      <!-- 1. PROJECTS TAB -->
+      <div id="tab-projects" class="tab-content block">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <!-- Project Card 1 -->
+          <div class="border border-border bg-dark2 p-6 flex flex-col justify-between reveal">
+            <div>
+              <!-- Visual Placeholder -->
+              <div class="aspect-video w-full bg-dark flex items-center justify-center border border-border mb-6 select-none relative overflow-hidden group">
+                <div class="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <i class="fa-solid fa-laptop-code text-5xl text-muted group-hover:text-accent transition-colors duration-300"></i>
+              </div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 bg-accent/15 border border-accent/30 text-accent font-mono text-[10px] uppercase font-bold tracking-wider rounded-full">
+                  Web Development
+                </span>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-white mb-2">Personal Portfolio</h3>
+              <p class="text-muted text-sm leading-relaxed mb-6">
+                Modern animated dark-themed responsive portfolio with lanyard card, glitch effects, typewriter, grid background, scroll reveal, and clean UI.
+              </p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="px-2 py-0.5 bg-dark border border-border text-muted font-mono text-[10px]">HTML</span>
+                <span class="px-2 py-0.5 bg-dark border border-border text-muted font-mono text-[10px]">Tailwind CSS</span>
+                <span class="px-2 py-0.5 bg-dark border border-border text-muted font-mono text-[10px]">JavaScript</span>
+                <span class="px-2 py-0.5 bg-dark border border-border text-muted font-mono text-[10px]">Node.js</span>
+              </div>
+              <div class="flex space-x-4 border-t border-border pt-4">
+                <a href="#hero" class="font-mono text-xs text-white hover:text-accent transition-colors flex items-center">
+                  <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i> Live Demo
+                </a>
+                <a href="https://github.com/SRIPRANAVS" target="_blank" rel="noopener" class="font-mono text-xs text-muted hover:text-white transition-colors flex items-center">
+                  <i class="fa-brands fa-github mr-2"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Card 2 -->
+          <div class="border border-border bg-dark2 p-6 flex flex-col justify-between reveal">
+            <div>
+              <!-- Visual Placeholder -->
+              <div class="aspect-video w-full bg-dark flex items-center justify-center border border-border mb-6 select-none relative overflow-hidden group">
+                <div class="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <i class="fa-solid fa-brain text-5xl text-muted group-hover:text-accent transition-colors duration-300"></i>
+              </div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 bg-accent/15 border border-accent/30 text-accent font-mono text-[10px] uppercase font-bold tracking-wider rounded-full">
+                  Machine Learning
+                </span>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-white mb-2">Email Spam Detector</h3>
+              <p class="text-muted text-sm leading-relaxed mb-6">
+                ML system classifying emails as spam or legitimate using Naive Bayes and Logistic Regression. Includes tokenization, stop-word removal, and TF-IDF feature extraction.
+              </p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="px-2 py-0.5 bg-dark border border-border text-muted font-mono text-[10px]">Python</span>
+                <span class="px-2 py-0.5 bg-dark border border-border text-muted font-mono text-[10px]">Scikit-learn</span>
+                <span class="px-2 py-0.5 bg-dark border border-border text-muted font-mono text-[10px]">NLP</span>
+                <span class="px-2 py-0.5 bg-dark border border-border text-muted font-mono text-[10px]">TF-IDF</span>
+              </div>
+              <div class="flex space-x-4 border-t border-border pt-4">
+                <a href="https://github.com/SRIPRANAVS" target="_blank" rel="noopener" class="font-mono text-xs text-white hover:text-accent transition-colors flex items-center">
+                  <i class="fa-brands fa-github mr-2"></i> GitHub Repository
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 2. CERTIFICATES TAB -->
+      <div id="tab-certificates" class="tab-content hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- Cert 1 -->
+          <div class="p-6 bg-dark2 border border-border flex flex-col justify-between hover:border-accent transition-colors duration-300 reveal">
+            <div class="text-accent text-2xl mb-4"><i class="fa-solid fa-medal"></i></div>
+            <div>
+              <h4 class="font-display font-extrabold text-lg text-white mb-2">AWS Cloud Practitioner Essentials</h4>
+              <p class="text-muted text-xs font-mono">Amazon Web Services (AWS)</p>
+            </div>
+          </div>
+
+          <!-- Cert 2 -->
+          <div class="p-6 bg-dark2 border border-border flex flex-col justify-between hover:border-accent transition-colors duration-300 reveal">
+            <div class="text-accent text-2xl mb-4"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+              <h4 class="font-display font-extrabold text-lg text-white mb-2">Introduction to Cyber Security</h4>
+              <p class="text-muted text-xs font-mono">Cisco Networking Academy</p>
+            </div>
+          </div>
+
+          <!-- Cert 3 -->
+          <div class="p-6 bg-dark2 border border-border flex flex-col justify-between hover:border-accent transition-colors duration-300 reveal">
+            <div class="text-accent text-2xl mb-4"><i class="fa-solid fa-chart-line"></i></div>
+            <div>
+              <h4 class="font-display font-extrabold text-lg text-white mb-2">Data Science & Analytics</h4>
+              <p class="text-muted text-xs font-mono">Industry Credentials</p>
+            </div>
+          </div>
+
+          <!-- Cert 4 -->
+          <div class="p-6 bg-dark2 border border-border flex flex-col justify-between hover:border-accent transition-colors duration-300 reveal">
+            <div class="text-accent text-2xl mb-4"><i class="fa-solid fa-microchip"></i></div>
+            <div>
+              <h4 class="font-display font-extrabold text-lg text-white mb-2">NPTEL IoT Certification</h4>
+              <p class="text-muted text-xs font-mono">National Programme on Technology Enhanced Learning</p>
+            </div>
+          </div>
+
+          <!-- Cert 5 -->
+          <div class="p-6 bg-dark2 border border-border flex flex-col justify-between hover:border-accent transition-colors duration-300 reveal">
+            <div class="text-accent text-2xl mb-4"><i class="fa-solid fa-award"></i></div>
+            <div>
+              <h4 class="font-display font-extrabold text-lg text-white mb-2">Frontend Internship Certificate</h4>
+              <p class="text-muted text-xs font-mono">Supreme Technologies (Nov 2025)</p>
+            </div>
+          </div>
+
+          <!-- Achievement -->
+          <div class="p-6 bg-dark2 border border-border flex flex-col justify-between hover:border-accent transition-colors duration-300 reveal">
+            <div class="text-accent text-2xl mb-4"><i class="fa-solid fa-trophy"></i></div>
+            <div>
+              <h4 class="font-display font-extrabold text-lg text-white mb-2">HACKSAGON 2026 Participant</h4>
+              <p class="text-muted text-xs font-mono">Cybersecurity Hackathon</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 3. TECH STACK TAB -->
+      <div id="tab-tech-stack" class="tab-content hidden">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[1px] bg-border border border-border">
+          
+          <div class="p-6 bg-dark2 flex items-center space-x-4 reveal">
+            <span class="text-accent text-2xl"><i class="fa-brands fa-html5"></i></span>
+            <span class="font-mono text-sm font-bold text-white">HTML5</span>
+          </div>
+
+          <div class="p-6 bg-dark2 flex items-center space-x-4 reveal">
+            <span class="text-accent text-2xl"><i class="fa-brands fa-css3-alt"></i></span>
+            <span class="font-mono text-sm font-bold text-white">CSS3</span>
+          </div>
+
+          <div class="p-6 bg-dark2 flex items-center space-x-4 reveal">
+            <span class="text-accent text-2xl"><i class="fa-brands fa-js"></i></span>
+            <span class="font-mono text-sm font-bold text-white">JavaScript</span>
+          </div>
+
+          <div class="p-6 bg-dark2 flex items-center space-x-4 reveal">
+            <span class="text-accent text-2xl"><i class="fa-brands fa-python"></i></span>
+            <span class="font-mono text-sm font-bold text-white">Python</span>
+          </div>
+
+          <div class="p-6 bg-dark2 flex items-center space-x-4 reveal">
+            <span class="text-accent text-2xl"><i class="fa-solid fa-code"></i></span>
+            <span class="font-mono text-sm font-bold text-white">C Language</span>
+          </div>
+
+          <div class="p-6 bg-dark2 flex items-center space-x-4 reveal">
+            <span class="text-accent text-2xl"><i class="fa-solid fa-cubes"></i></span>
+            <span class="font-mono text-sm font-bold text-white">C++</span>
+          </div>
+
+          <div class="p-6 bg-dark2 flex items-center space-x-4 reveal">
+            <span class="text-accent text-2xl"><i class="fa-solid fa-database"></i></span>
+            <span class="font-mono text-sm font-bold text-white">MongoDB</span>
+          </div>
+
+          <div class="p-6 bg-dark2 flex items-center space-x-4 reveal">
+            <span class="text-accent text-2xl"><i class="fa-solid fa-network-wired"></i></span>
+            <span class="font-mono text-sm font-bold text-white">REST APIs</span>
+          </div>
+
+          <div class="p-6 bg-dark2 flex items-center space-x-4 reveal">
+            <span class="text-accent text-2xl"><i class="fa-brands fa-aws"></i></span>
+            <span class="font-mono text-sm font-bold text-white">AWS Cloud</span>
+          </div>
+
+          <div class="p-6 bg-dark2 flex items-center space-x-4 reveal">
+            <span class="text-accent text-2xl"><i class="fa-brands fa-git-alt"></i></span>
+            <span class="font-mono text-sm font-bold text-white">Git / GitHub</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="py-24 bg-dark border-b border-border">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- Section Header -->
+      <div class="mb-16 reveal">
+        <span class="text-xs font-mono uppercase tracking-[0.25em] text-accent block mb-2">Get In Touch</span>
+        <h2 class="font-display font-extrabold text-[clamp(2.5rem,6vw,5rem)] leading-none tracking-tighter uppercase text-white">
+          Let's Connect
+        </h2>
+      </div>
+
+      <!-- Main Contact Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-0 border border-border bg-border">
+        
+        <!-- LEFT: Contact Info -->
+        <div class="p-8 lg:p-12 bg-dark2 flex flex-col justify-between reveal left">
+          <div>
+            <span class="text-[10px] font-mono text-accent uppercase tracking-widest block mb-1">Hubungi Saya</span>
+            <h3 class="font-display font-extrabold text-3xl text-white uppercase tracking-tight mb-4">Contact Me</h3>
+            <p class="text-muted text-sm leading-relaxed mb-8 max-w-md">
+              Please feel free to reach out using the secure form, or reach out directly via mail or call. I'm always open to new connections, internship opportunities, or collaborations.
+            </p>
+
+            <!-- Stacked Contact Info Links -->
+            <div class="space-y-4">
+              <!-- Email Box -->
+              <a href="mailto:pranav2007atwork@gmail.com" class="contact-link-box p-4 bg-dark flex items-center space-x-4 select-none">
+                <span class="text-accent text-lg"><i class="fa-solid fa-envelope"></i></span>
+                <div>
+                  <span class="block text-[10px] font-mono uppercase tracking-wider text-muted">Email</span>
+                  <span class="block text-sm font-mono font-bold">pranav2007atwork@gmail.com</span>
+                </div>
+              </a>
+
+              <!-- Phone Box -->
+              <a href="tel:+919003949181" class="contact-link-box p-4 bg-dark flex items-center space-x-4 select-none">
+                <span class="text-accent text-lg"><i class="fa-solid fa-phone"></i></span>
+                <div>
+                  <span class="block text-[10px] font-mono uppercase tracking-wider text-muted">Phone</span>
+                  <span class="block text-sm font-mono font-bold">+91 90039 49181</span>
+                </div>
+              </a>
+
+              <!-- GitHub Box -->
+              <a href="https://github.com/SRIPRANAVS" target="_blank" rel="noopener" class="contact-link-box p-4 bg-dark flex items-center space-x-4 select-none">
+                <span class="text-accent text-lg"><i class="fa-brands fa-github"></i></span>
+                <div>
+                  <span class="block text-[10px] font-mono uppercase tracking-wider text-muted">GitHub</span>
+                  <span class="block text-sm font-mono font-bold">github.com/SRIPRANAVS</span>
+                </div>
+              </a>
+
+              <!-- LinkedIn Box -->
+              <a href="https://linkedin.com/in/sri-pranav-s" target="_blank" rel="noopener" class="contact-link-box p-4 bg-dark flex items-center space-x-4 select-none">
+                <span class="text-accent text-lg"><i class="fa-brands fa-linkedin"></i></span>
+                <div>
+                  <span class="block text-[10px] font-mono uppercase tracking-wider text-muted">LinkedIn</span>
+                  <span class="block text-sm font-mono font-bold">linkedin.com/in/sri-pranav-s</span>
+                </div>
+              </a>
+
+              <!-- Location Box -->
+              <div class="contact-link-box p-4 bg-dark flex items-center space-x-4 select-none">
+                <span class="text-accent text-lg"><i class="fa-solid fa-map-pin"></i></span>
+                <div>
+                  <span class="block text-[10px] font-mono uppercase tracking-wider text-muted">Location</span>
+                  <span class="block text-sm font-mono font-bold text-muted">Chennai, Tamil Nadu, India</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Form -->
+        <div class="p-8 lg:p-12 bg-dark2 reveal right">
+          <form id="contact-form" class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Name -->
+              <div class="flex flex-col">
+                <label for="name" class="font-mono text-xs text-muted uppercase tracking-wider mb-2">Name</label>
+                <input type="text" id="name" required class="form-input p-4 bg-dark text-white text-sm font-mono" placeholder="Sripranav S">
+              </div>
+              <!-- Email -->
+              <div class="flex flex-col">
+                <label for="email" class="font-mono text-xs text-muted uppercase tracking-wider mb-2">Email Address</label>
+                <input type="email" id="email" required class="form-input p-4 bg-dark text-white text-sm font-mono" placeholder="yourmail@example.com">
+              </div>
+            </div>
+            
+            <!-- Subject -->
+            <div class="flex flex-col">
+              <label for="subject" class="font-mono text-xs text-muted uppercase tracking-wider mb-2">Subject</label>
+              <input type="text" id="subject" class="form-input p-4 bg-dark text-white text-sm font-mono" placeholder="Inquiry / Collaboration / Say Hello">
+            </div>
+
+            <!-- Message -->
+            <div class="flex flex-col">
+              <label for="message" class="font-mono text-xs text-muted uppercase tracking-wider mb-2">Message</label>
+              <textarea id="message" required rows="5" class="form-input p-4 bg-dark text-white text-sm font-mono resize-none" placeholder="Your message here (min. 10 characters)..."></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-2">
+              <button type="submit" id="submit-btn" class="w-full py-4 bg-white text-black font-semibold font-mono text-sm border border-white hover:bg-accent hover:border-accent hover:text-white transition-colors duration-300 flex items-center justify-center">
+                Send Message <i class="fa-solid fa-paper-plane ml-2 text-xs"></i>
+              </button>
+            </div>
+
+            <!-- Status Indicator -->
+            <div id="form-status" class="text-center font-mono text-xs mt-4 h-6"></div>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-12 bg-black border-t border-border">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6 select-none">
+      
+      <!-- Copyright text -->
+      <div class="font-mono text-xs text-muted text-center md:text-left">
+        &copy; 2026 SRIPRANAV S. All rights reserved. Designed & Engineered with integrity.
+      </div>
+
+      <!-- Icons and Top scroll -->
+      <div class="flex items-center space-x-6 text-muted text-sm font-mono">
+        <a href="https://github.com/SRIPRANAVS" target="_blank" rel="noopener" class="hover:text-white transition-colors"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com/in/sri-pranav-s" target="_blank" rel="noopener" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="mailto:pranav2007atwork@gmail.com" class="hover:text-white transition-colors"><i class="fa-solid fa-envelope"></i></a>
+        
+        <a href="#hero" class="p-2 border border-border hover:border-white hover:text-white transition-all text-xs">
+          <i class="fa-solid fa-arrow-up"></i>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // 1. LOADER HIDE FUNCTION
+    function loaderHide() {
+      const loader = document.getElementById('loader');
+      if (!loader) return;
+      
+      // Animate loader letters slide up on page load
+      const letters = loader.querySelectorAll('h1 span');
+      letters.forEach(span => {
+        span.style.transform = 'translateY(0)';
+      });
+
+      // Trigger lanyard card drop slightly before loader finishes fading to make the transition fluid
+      setTimeout(() => {
+        const lanyard = document.getElementById('lanyard-container');
+        if (lanyard) {
+          lanyard.classList.add('dropped');
+        }
+      }, 1500);
+
+      setTimeout(() => {
+        loader.classList.add('hide');
+        document.body.classList.remove('overflow-hidden');
+      }, 2000);
+    }
+
+    // 2. CUSTOM CURSOR INITIALIZATION
+    let mouseX = 0, mouseY = 0;
+    let cursorX = 0, cursorY = 0;
+    let followerX = 0, followerY = 0;
+
+    function initCustomCursor() {
+      const cursor = document.getElementById('cursor');
+      const follower = document.getElementById('cursor-follower');
+      if (!cursor || !follower) return;
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        
+        // Instant cursor positioning
+        cursor.style.left = mouseX + 'px';
+        cursor.style.top = mouseY + 'px';
+      });
+
+      // Follower smooth lerp function
+      function updateFollower() {
+        followerX += (mouseX - followerX) * 0.12;
+        followerY += (mouseY - followerY) * 0.12;
+        
+        follower.style.left = followerX + 'px';
+        follower.style.top = followerY + 'px';
+        
+        requestAnimationFrame(updateFollower);
+      }
+      requestAnimationFrame(updateFollower);
+
+      // Hover delegation logic
+      const targetSelector = 'a, button, select, textarea, input, [role="button"], .tab-btn';
+      
+      document.addEventListener('mouseover', (e) => {
+        if (e.target.closest(targetSelector)) {
+          cursor.classList.add('hovered');
+          follower.classList.add('hovered');
+        }
+      });
+
+      document.addEventListener('mouseout', (e) => {
+        if (e.target.closest(targetSelector)) {
+          cursor.classList.remove('hovered');
+          follower.classList.remove('hovered');
+        }
+      });
+    }
+
+    // 3. NAVBAR SCROLL & ACTIVE DETECTOR
+    function initNavbar() {
+      const navbar = document.getElementById('navbar');
+      const sections = document.querySelectorAll('section');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      window.addEventListener('scroll', () => {
+        // Toggle scrolled class at 30px
+        if (window.scrollY > 30) {
+          navbar.classList.add('border-border', 'bg-black/80');
+          navbar.classList.remove('border-transparent', 'bg-black/40');
+        } else {
+          navbar.classList.remove('border-border', 'bg-black/80');
+          navbar.classList.add('border-transparent', 'bg-black/40');
+        }
+
+        // Active Link Detection
+        let currentSectionId = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          
+          if (window.scrollY >= (sectionTop - navbar.offsetHeight - 20)) {
+            currentSectionId = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          const href = link.getAttribute('href');
+          const underline = link.querySelector('span');
+          if (href === `#${currentSectionId}`) {
+            link.classList.remove('text-muted');
+            link.classList.add('text-white');
+            if (underline) underline.style.width = '100%';
+          } else {
+            link.classList.add('text-muted');
+            link.classList.remove('text-white');
+            if (underline) underline.style.width = '0';
+          }
+        });
+      });
+    }
+
+    // 4. MOBILE HAMBURGER -> X TRANSFORMATION
+    function initHamburger() {
+      const menuBtn = document.getElementById('menu-btn');
+      const navMenu = document.getElementById('nav-menu');
+      if (!menuBtn || !navMenu) return;
+
+      const spans = menuBtn.querySelectorAll('span');
+
+      menuBtn.addEventListener('click', () => {
+        const isOpen = navMenu.classList.contains('opacity-100');
+        
+        if (isOpen) {
+          // Close
+          navMenu.classList.remove('opacity-100');
+          navMenu.classList.add('opacity-0', 'pointer-events-none');
+          spans[0].style.transform = 'none';
+          spans[1].style.transform = 'none';
+          document.body.classList.remove('overflow-hidden');
+        } else {
+          // Open
+          navMenu.classList.remove('opacity-0', 'pointer-events-none');
+          navMenu.classList.add('opacity-100');
+          spans[0].style.transform = 'translateY(5px) rotate(45deg)';
+          spans[1].style.transform = 'translateY(-5px) rotate(-45deg)';
+          document.body.classList.add('overflow-hidden');
+        }
+      });
+
+      // Close menu on link click
+      const mobileLinks = navMenu.querySelectorAll('a');
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('opacity-100');
+          navMenu.classList.add('opacity-0', 'pointer-events-none');
+          spans[0].style.transform = 'none';
+          spans[1].style.transform = 'none';
+          document.body.classList.remove('overflow-hidden');
+        });
+      });
+    }
+
+    // 5. SMOOTH SCROLL WITH OFFSET
+    function initSmoothScroll() {
+      const links = document.querySelectorAll('a[href^="#"]');
+      const navbar = document.getElementById('navbar');
+
+      links.forEach(link => {
+        link.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          
+          const targetSection = document.querySelector(targetId);
+          if (targetSection) {
+            e.preventDefault();
+            const navbarHeight = navbar ? navbar.offsetHeight : 0;
+            const offsetPosition = targetSection.offsetTop - navbarHeight - 10;
+            
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    }
+
+    // 6. TYPEWRITER EFFECT
+    const phrases = [
+      "Junior Programmer",
+      "Full Stack Developer",
+      "Cyber Security Intern @ Zoho",
+      "ML Enthusiast",
+      "AWS Cloud Learner"
+    ];
+
+    function initTypewriter() {
+      const typewriterElement = document.getElementById('typewriter');
+      if (!typewriterElement) return;
+
+      let wordIndex = 0;
+      let charIndex = 0;
+      let isDeleting = false;
+
+      function type() {
+        const currentWord = phrases[wordIndex];
+        
+        if (isDeleting) {
+          typewriterElement.textContent = currentWord.substring(0, charIndex - 1);
+          charIndex--;
+        } else {
+          typewriterElement.textContent = currentWord.substring(0, charIndex + 1);
+          charIndex++;
+        }
+
+        let speed = isDeleting ? 50 : 90;
+
+        if (!isDeleting && charIndex === currentWord.length) {
+          // Pause at end of word
+          speed = 1800;
+          isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+          isDeleting = false;
+          wordIndex = (wordIndex + 1) % phrases.length;
+          speed = 300; // Small delay before typing next word
+        }
+
+        setTimeout(type, speed);
+      }
+
+      // Delay start to allow loader to disappear
+      setTimeout(type, 2200);
+    }
+
+    // 7. INTERSECTION OBSERVER FOR SCROLL REVEAL
+    let revealObserver;
+    function initScrollReveal() {
+      const reveals = document.querySelectorAll('.reveal');
+      
+      const revealOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
+      };
+
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, revealOptions);
+
+      reveals.forEach(el => revealObserver.observe(el));
+    }
+
+    // 8. NUMBER COUNTER ANIMATION
+    function animateCounter(el, target, suffix) {
+      let current = 0;
+      const steps = 60; // 60 frames
+      const stepValue = target / steps;
+      let frame = 0;
+
+      const counterInterval = setInterval(() => {
+        current += stepValue;
+        frame++;
+
+        if (frame >= steps) {
+          current = target;
+          clearInterval(counterInterval);
+        }
+
+        if (target % 1 === 0) {
+          // Integer
+          el.textContent = Math.floor(current) + suffix;
+        } else {
+          // Decimal (like 7.5)
+          el.textContent = current.toFixed(1) + suffix;
+        }
+      }, 16);
+    }
+
+    function initCounterAnimation() {
+      const statsSection = document.querySelector('.about-stats');
+      if (!statsSection) return;
+
+      const statNumbers = statsSection.querySelectorAll('.stat-num');
+      
+      const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            statNumbers.forEach(num => {
+              const target = parseFloat(num.getAttribute('data-target'));
+              const suffix = num.getAttribute('data-suffix');
+              animateCounter(num, target, suffix);
+            });
+            statsObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+
+      statsObserver.observe(statsSection);
+    }
+
+    // 9. LANYARD CARD MOUSE PARALLAX
+    function initLanyardParallax() {
+      const card = document.getElementById('lanyard-card');
+      if (!card) return;
+
+      document.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const cardCenterX = rect.left + rect.width / 2;
+        const windowWidth = window.innerWidth;
+        
+        // Calculate offset factor from card center
+        const dx = (e.clientX - cardCenterX) / windowWidth;
+        const maxRotation = 8; // Max 8 degrees tilt
+        const tilt = dx * maxRotation;
+        
+        card.style.setProperty('--mouse-tilt', `${tilt}deg`);
+      });
+    }
+
+    // 10. PORTFOLIO FILTER TABS FUNCTIONALITY
+    function initPortfolioTabs() {
+      const tabs = document.querySelectorAll('.tab-btn');
+      const contents = document.querySelectorAll('.tab-content');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          // Set active tab buttons
+          tabs.forEach(t => {
+            t.classList.remove('bg-white', 'text-black', 'font-bold', 'active');
+            t.classList.add('text-muted');
+          });
+          tab.classList.add('bg-white', 'text-black', 'font-bold', 'active');
+          tab.classList.remove('text-muted');
+
+          // Toggle content layouts
+          const tabName = tab.getAttribute('data-tab');
+          contents.forEach(content => {
+            if (content.getAttribute('id') === `tab-${tabName}`) {
+              content.classList.remove('hidden');
+              content.classList.add('block');
+              
+              // Re-trigger scroll reveal transitions inside active tab
+              const reveals = content.querySelectorAll('.reveal');
+              reveals.forEach(el => {
+                el.classList.remove('visible');
+                // Trigger layout refresh
+                void el.offsetWidth;
+                if (revealObserver) {
+                  revealObserver.observe(el);
+                }
+              });
+            } else {
+              content.classList.add('hidden');
+              content.classList.remove('block');
+            }
+          });
+        });
+      });
+    }
+
+    // 11. CONTACT FORM SUBMISSION
+    function initContactForm() {
+      const form = document.getElementById('contact-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const statusMsg = document.getElementById('form-status');
+      if (!form || !submitBtn || !statusMsg) return;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const subject = document.getElementById('subject').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        // Client-side validations
+        const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+        if (!name || !email || !message) {
+          statusMsg.textContent = 'Please fill out all required fields.';
+          statusMsg.style.color = '#ef4444'; // Red
+          return;
+        }
+
+        if (!emailRegex.test(email)) {
+          statusMsg.textContent = 'Please enter a valid email address.';
+          statusMsg.style.color = '#ef4444';
+          return;
+        }
+
+        if (message.length < 10) {
+          statusMsg.textContent = 'Message must be at least 10 characters long.';
+          statusMsg.style.color = '#ef4444';
+          return;
+        }
+
+        // Show loading state
+        submitBtn.disabled = true;
+        const originalBtnContent = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin mr-2"></i> Sending...';
+        statusMsg.textContent = 'Sending message...';
+        statusMsg.style.color = '#10b981'; // Green / Muted Accent
+
+        try {
+          const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ name, email, subject, message })
+          });
+
+          const data = await response.json();
+
+          if (response.ok && data.success) {
+            statusMsg.textContent = 'Message received! Thank you.';
+            statusMsg.style.color = '#10b981';
+            form.reset();
+          } else {
+            statusMsg.textContent = data.message || (data.errors ? data.errors[0].msg : 'Failed to send message.');
+            statusMsg.style.color = '#ef4444';
+          }
+        } catch (error) {
+          console.error('Contact Form error:', error);
+          statusMsg.textContent = 'Connection error. Please try again or email pranav2007atwork@gmail.com directly.';
+          statusMsg.style.color = '#ef4444';
+        } finally {
+          // Restore button
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnContent;
+        }
+      });
+    }
+
+    // 12. LIVE PAGE VIEW TRACKER
+    async function initPageViewTracker() {
+      const viewsCountElement = document.getElementById('live-views');
+      if (!viewsCountElement) return;
+
+      try {
+        const response = await fetch('/api/analytics/view', {
+          method: 'POST'
+        });
+        const data = await response.json();
+        
+        if (response.ok && data.success) {
+          // Format views with commas
+          viewsCountElement.textContent = Number(data.views).toLocaleString();
+        } else {
+          viewsCountElement.textContent = '--';
+        }
+      } catch (error) {
+        console.warn('Analytics API view counter failed silently:', error.message);
+        viewsCountElement.textContent = '--';
+      }
+    }
+
+    // 13. HERO BACKGROUND TICKER
+    function initBackgroundTicker() {
+      if (window.innerWidth > 900) {
+        const hero = document.getElementById('hero');
+        if (!hero) return;
+
+        const tickerWrapper = document.createElement('div');
+        tickerWrapper.className = 'absolute inset-0 flex items-center overflow-hidden pointer-events-none select-none z-0 desktop-only-ticker';
+        
+        const ticker = document.createElement('div');
+        ticker.className = 'whitespace-nowrap font-display text-[8vw] font-black text-white opacity-[0.03] uppercase tracking-widest';
+        ticker.style.animation = 'tickerMove 25s linear infinite';
+        
+        const text = "FULL STACK · DEVELOPER · CYBER SECURITY · ML · CLOUD · ";
+        ticker.innerHTML = text.repeat(4);
+        
+        tickerWrapper.appendChild(ticker);
+        hero.appendChild(tickerWrapper);
+      }
+    }
+
+    // 14. SKILL CARD HOVERS
+    function initSkillHovers() {
+      const skillCards = document.querySelectorAll('.skill-item');
+      skillCards.forEach(card => {
+        card.addEventListener('mouseenter', () => card.classList.add('hovered'));
+        card.addEventListener('mouseleave', () => card.classList.remove('hovered'));
+      });
+    }
+
+    // Error Fallback for Lanyard Profile Photo
+    function initPhotoFallback() {
+      const photo = document.getElementById('lanyard-photo');
+      if (photo) {
+        let attempts = 0;
+        photo.onerror = function() {
+          attempts++;
+          if (attempts === 1) {
+            // Attempt cross-fallback between jpg and jpeg extensions
+            const currentSrc = this.getAttribute('src');
+            if (currentSrc === 'photo.jpeg') {
+              this.src = 'photo.jpg';
+              return;
+            } else if (currentSrc === 'photo.jpg') {
+              this.src = 'photo.jpeg';
+              return;
+            }
+          }
+          // Default backup to stylized letter avatar
+          this.src = 'https://ui-avatars.com/api/?name=Sripranav+S&background=10b981&color=fff&size=512';
+        };
+      }
+    }
+
+    // ON DOM LOAD INITIALIZER
+    window.addEventListener('DOMContentLoaded', () => {
+      // 1. Hide Loader
+      loaderHide();
+      
+      // 2. Custom Cursor
+      initCustomCursor();
+      
+      // 3. Navbar logic
+      initNavbar();
+      
+      // 4. Mobile hamburger toggle
+      initHamburger();
+      
+      // 5. Smooth scrolls
+      initSmoothScroll();
+      
+      // 6. Typewriter Subtitles
+      initTypewriter();
+      
+      // 7. Scroll reveal sections
+      initScrollReveal();
+      
+      // 8. Stats counting up
+      initCounterAnimation();
+      
+      // 9. Lanyard tilting
+      initLanyardParallax();
+      
+      // 10. Portfolio filter tabs
+      initPortfolioTabs();
+      
+      // 11. AJAX Contact form
+      initContactForm();
+      
+      // 12. Run analytical tracker
+      initPageViewTracker();
+      
+      // 13. Dynamic background scrolling ticker
+      initBackgroundTicker();
+      
+      // 14. Skill cards layout hovers
+      initSkillHovers();
+
+      // Photo fallback checks
+      initPhotoFallback();
+
+      // Fade-in Scroll Indicator
+      const scrollIndicator = document.getElementById('scroll-indicator');
+      if (scrollIndicator) {
+        scrollIndicator.style.opacity = '1';
+      }
+    });
+  </script>
+</body>
+</html>
