@@ -12,11 +12,7 @@ const connectDB = async () => {
     console.log(`MongoDB Connected: ${conn.connection.host}`);
   } catch (error) {
     console.error(`MongoDB connection error: ${error.message}`);
-    if (process.env.NODE_ENV === 'production') {
-      process.exit(1); // Exit process with failure in production
-    } else {
-      console.warn('Running in development mode: Server will continue running without MongoDB capabilities.');
-    }
+    console.warn('Continuing execution: Mongoose will queue queries and attempt reconnection automatically.');
   }
 };
 
